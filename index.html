@@ -41,7 +41,7 @@
     text-align: center;
   }
 
-  /* live tank cam: stays hidden until TWITCH_CHANNEL is set and the channel is live */
+  /* live tank cam: stays hidden until CAM_ON is true */
   .cam { display: none; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden;
          background: #02131d; box-shadow: 0 18px 50px rgba(0,0,0,.45), 0 0 0 1px rgba(200,245,240,.12); }
   .cam iframe { display: block; width: 100%; height: 100%; border: 0; }
@@ -208,35 +208,21 @@
   <path d="M0 200 V160 C 150 135, 300 175, 480 158 S 820 130, 1000 156 S 1150 150, 1200 140 V200 Z" fill="#021019"/>
 </svg>
 <script>
-  // Live tank cam. Put the Twitch channel name between the quotes to switch it on.
-  // While this is empty, nothing is loaded from Twitch and the page behaves as before.
-  var TWITCH_CHANNEL = "";
+  // Live tank cam (YouTube). Set CAM_ON to true to show the channel's current live stream
+  // in place of the drawn axolotl. While it is false, nothing is loaded from YouTube.
+  var CAM_ON = false;
+  var YT_CHANNEL_ID = "UC245LULaHdN1niXCDQvU7pA";
 
-  if (TWITCH_CHANNEL) {
-    var tag = document.createElement("script");
-    tag.src = "https://player.twitch.tv/js/embed/v1.js";
-    tag.onload = function () {
-      var main = document.querySelector("main");
-      var tagline = document.getElementById("tagline");
-      var offlineText = tagline.innerHTML;
-      var player = new Twitch.Player("tank-cam", {
-        channel: TWITCH_CHANNEL,
-        parent: ["mrwentz.com", "www.mrwentz.com"],
-        width: "100%",
-        height: "100%",
-        muted: true
-      });
-      player.addEventListener(Twitch.Player.ONLINE, function () {
-        main.classList.add("live");
-        tagline.textContent = "Live from the tank.";
-        try { player.play(); } catch (e) {}
-      });
-      player.addEventListener(Twitch.Player.OFFLINE, function () {
-        main.classList.remove("live");
-        tagline.innerHTML = offlineText;
-      });
-    };
-    document.head.appendChild(tag);
+  if (CAM_ON) {
+    var frame = document.createElement("iframe");
+    frame.src = "https://www.youtube.com/embed/live_stream?channel=" + YT_CHANNEL_ID + "&autoplay=1&mute=1&playsinline=1";
+    frame.title = "Live tank cam";
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.allowFullscreen = true;
+    document.getElementById("tank-cam").appendChild(frame);
+    document.querySelector("main").classList.add("live");
+    document.getElementById("tagline").textContent = "Live from the tank.";
   }
 </script>
 </body>
