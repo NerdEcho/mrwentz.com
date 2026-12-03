@@ -235,7 +235,8 @@
     var frame = document.createElement("iframe");
     frame.src = live
       ? "https://www.youtube.com/embed/live_stream?channel=" + YT_CHANNEL_ID + "&autoplay=1&mute=1&playsinline=1"
-      : "https://www.youtube.com/embed/" + YT_REPLAY.id + "?start=" + YT_REPLAY.start + "&end=" + YT_REPLAY.end + "&autoplay=1&mute=1&playsinline=1&rel=0";
+      : "https://www.youtube.com/embed/" + YT_REPLAY.id + "?start=" + YT_REPLAY.start + "&end=" + YT_REPLAY.end + "&autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+    frame.id = "tank-frame";
     frame.title = live ? "Live tank cam" : "Tank cam recording";
     frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     frame.referrerPolicy = "strict-origin-when-cross-origin";
@@ -243,6 +244,18 @@
     document.getElementById("tank-cam").appendChild(frame);
     document.querySelector("main").classList.add("live");
     document.getElementById("tagline").textContent = live ? "Live from the tank." : "From the tank, recorded December 2026.";
+
+    if (!live) {
+      // Loop the recording: when it reaches the end point, jump back to the start point and keep playing muted.
+      window.onYouTubeIframeAPIReady = function () {
+        new YT.Player("tank-frame", { events: { onStateChange: function (e) {
+          if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(YT_REPLAY.start, true); e.target.playVideo(); }
+        } } });
+      };
+      var api = document.createElement("script");
+      api.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(api);
+    }
   }
 </script>
 <script>
