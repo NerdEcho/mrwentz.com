@@ -282,7 +282,12 @@
       digits.setAttribute("aria-label", Number(text) + " visitors");
       document.getElementById("counter").classList.add("on");
     };
-    fetch(gcBase + "/counter/" + encodeURIComponent("/") + ".json")
+    // GoatCounter's public counter sits behind a cache that can be hours old, and it only
+    // takes whole dates. Every start date before the site existed (Dec 2026) gives the same
+    // full total, so pick one that changes every 5 minutes: each is a fresh cache entry.
+    var bucket = Math.floor(Date.now() / 300000) % 9000;
+    var start = new Date(Date.UTC(2000, 0, 1) + bucket * 86400000).toISOString().slice(0, 10);
+    fetch(gcBase + "/counter/TOTAL.json?start=" + start)
       .then(function (r) { return r.ok ? r.json() : { count: "0" }; })
       .then(function (d) { showCount(d.count); })
       .catch(function () { /* counter unreachable (ad blocker or outage): leave it hidden */ });
