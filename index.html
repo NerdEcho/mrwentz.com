@@ -47,7 +47,7 @@
   .cam iframe { display: block; width: 100%; height: 100%; border: 0; }
   main.live .cam { display: block; }
   main.live .axolotl { width: min(42vw, 170px); margin-bottom: .6rem; }
-  main.live .cam { margin: 0 auto; width: min(100%, calc((100svh - 23rem) * 16 / 9)); min-width: min(100%, 280px); }
+  main.live .cam { margin: 0 auto; width: min(100%, calc((100svh - 28rem) * 16 / 9)); min-width: min(100%, 280px); }
   main.live h1 { margin-top: .8rem; }
 
   .axolotl { width: min(78vw, 400px); height: auto; overflow: visible; animation: bob 6s ease-in-out infinite; }
@@ -106,6 +106,16 @@
   .seabed { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; height: 22vh; z-index: 1; pointer-events: none; }
   .weed { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 5s ease-in-out infinite alternate; }
   .weed:nth-child(even) { animation-direction: alternate-reverse; animation-duration: 6.5s; }
+
+  /* old-school hit counter: hidden until GOATCOUNTER_CODE is set */
+  .counter { display: none; margin-top: 1.4rem; font-family: "Courier New", Courier, monospace; }
+  .counter.on { display: block; }
+  .counter .digits { display: inline-flex; gap: 2px; padding: 4px; border-radius: 5px;
+                     background: #0b0b0b; border: 2px solid #5a5a5a; box-shadow: inset 0 0 0 1px #000, 0 2px 8px rgba(0,0,0,.5); }
+  .counter .digits b { display: block; width: 1.15em; padding: .12em 0; font-size: 1.25rem; font-weight: 700; line-height: 1.15;
+                       color: #f4f1e6; text-align: center; border-radius: 2px;
+                       background: linear-gradient(180deg, #2c2c2c 0%, #111 48%, #000 52%, #232323 100%); }
+  .counter small { display: block; margin-top: .35rem; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: #7fa9ab; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; }
@@ -198,6 +208,7 @@
 
   <h1>mrwentz<span>.com</span></h1>
   <p id="tagline">Nothing to see here yet. For now, it&rsquo;s just the axolotl.</p>
+  <div class="counter" id="counter" aria-live="polite"><span class="digits" id="digits"></span><small>visitors since Dec 2026</small></div>
 </main>
 
 <svg class="seabed" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
@@ -226,6 +237,34 @@
     document.getElementById("tank-cam").appendChild(frame);
     document.querySelector("main").classList.add("live");
     document.getElementById("tagline").textContent = "Live from the tank.";
+  }
+</script>
+<script>
+  // Hit counter (GoatCounter). Put the site code between the quotes to switch it on.
+  // Visits are counted on GoatCounter's servers, not in the browser, and reloads within a session are not recounted.
+  var GOATCOUNTER_CODE = "";
+
+  if (GOATCOUNTER_CODE) {
+    var gcBase = "https://" + GOATCOUNTER_CODE + ".goatcounter.com";
+    var gc = document.createElement("script");
+    gc.async = true;
+    gc.src = "https://gc.zgo.at/count.js";
+    gc.setAttribute("data-goatcounter", gcBase + "/count");
+    document.head.appendChild(gc);
+
+    var showCount = function (n) {
+      var text = String(n).replace(/\D/g, "");
+      while (text.length < 6) text = "0" + text;
+      var digits = document.getElementById("digits");
+      digits.textContent = "";
+      text.split("").forEach(function (d) { var b = document.createElement("b"); b.textContent = d; digits.appendChild(b); });
+      digits.setAttribute("aria-label", Number(text) + " visitors");
+      document.getElementById("counter").classList.add("on");
+    };
+    fetch(gcBase + "/counter/" + encodeURIComponent("/") + ".json")
+      .then(function (r) { return r.ok ? r.json() : { count: "0" }; })
+      .then(function (d) { showCount(d.count); })
+      .catch(function () { /* counter unreachable (ad blocker or outage): leave it hidden */ });
   }
 </script>
 </body>
