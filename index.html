@@ -265,6 +265,8 @@
 
   if (GOATCOUNTER_CODE) {
     var gcBase = "https://" + GOATCOUNTER_CODE + ".goatcounter.com";
+    // Count every visit to this page as "/", so links with ?something on the end still add to the same total.
+    window.goatcounter = { path: function () { return "/"; } };
     var gc = document.createElement("script");
     gc.async = true;
     gc.src = "https://gc.zgo.at/count.js";
