@@ -121,9 +121,25 @@
     *, *::before, *::after { animation: none !important; }
     .bubbles { display: none; }
   }
+
+  /* old-school left link bar */
+  .sidebar { position: fixed; top: 12px; left: 12px; z-index: 3; width: 170px;
+    background: #c0c0c0; color: #000; font: 14px/1.35 "Times New Roman", Times, serif;
+    border: 3px outset #e0e0e0; padding: 6px 8px 8px; text-align: left; }
+  .sidebar b { display: block; font-size: 13px; text-align: center; background: #000080; color: #fff;
+    padding: 2px 0; margin-bottom: 6px; letter-spacing: .06em; }
+  .sidebar ul { margin: 0; padding-left: 16px; }
+  .sidebar li { margin: 4px 0; }
+  .sidebar a { color: #0000ee; text-decoration: underline; }
+  .sidebar a:visited { color: #551a8b; }
+  @media (max-width: 700px) { .sidebar { position: absolute; width: 150px; font-size: 13px; } }
 </style>
 </head>
 <body>
+<nav class="sidebar" aria-label="Links"><b>LINKS</b><ul>
+  <li><a href="/cip/">CIP Level 1 Practice Questions</a></li>
+  <li><a href="https://docs.google.com/document/d/16g5_YuUx1gWwZyX8Ih69-fvDzbZ7pcnjz7RDtVK9fpM/edit?usp=sharing">CIP Level 1 Class Summary</a></li>
+</ul></nav>
 <div class="rays" aria-hidden="true"></div>
 
 <div class="bubbles" aria-hidden="true">
@@ -208,7 +224,6 @@
 
   <h1>mrwentz<span>.com</span></h1>
   <p id="tagline">Nothing to see here yet. For now, it&rsquo;s just the axolotl.</p>
-  <p style="margin-top:1.4rem;font-family:'Times New Roman',Times,serif"><a href="/cip/" style="color:#0000ee;text-decoration:underline">CIP Level 1 practice questions</a></p>
   <div class="counter" id="counter" aria-live="polite"><span class="digits" id="digits"></span><small>visitors since Dec 2026</small></div>
 </main>
 
