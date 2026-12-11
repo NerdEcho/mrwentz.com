@@ -14,7 +14,7 @@
     min-height: 100svh;
     display: grid;
     place-items: center;
-    overflow: hidden;
+    overflow-x: hidden;
     color: #e8f6f4;
     font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
     background:
@@ -116,6 +116,21 @@
                        color: #f4f1e6; text-align: center; border-radius: 2px;
                        background: linear-gradient(180deg, #2c2c2c 0%, #111 48%, #000 52%, #232323 100%); }
   .counter small { display: block; margin-top: .35rem; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: #7fa9ab; }
+
+
+  /* old-school intro, Art Bell era */
+  .intro { max-width: 34rem; margin: 1.8rem auto 0; padding: 0 .4rem; text-align: left;
+           font-family: "Times New Roman", Times, serif; color: #e9e4cc; }
+  .intro hr { border: 0; height: 2px; margin: 1.1rem 0; background: linear-gradient(90deg, transparent, #c9a43a, transparent); }
+  .intro h2 { margin: 1rem 0 .5rem; text-align: center; font: bold 1.05rem "Times New Roman", Times, serif;
+              letter-spacing: .18em; text-transform: uppercase; color: #ffd84a; }
+  .intro p { max-width: none; margin: 0 0 .7rem; font-size: 1.02rem; line-height: 1.5; color: #e9e4cc; }
+  .intro ul { margin: 0 0 .7rem; padding-left: 1.3rem; line-height: 1.5; }
+  .intro li { margin-bottom: .35rem; }
+  .intro li::marker { color: #ffd84a; }
+  .intro b { color: #fff; }
+  .intro .say { color: #a9cfd0; font-style: italic; }
+  .intro .sign { text-align: center; font-size: .9rem; color: #a9cfd0; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; }
@@ -225,6 +240,23 @@
 
   <h1>mrwentz<span>.com</span></h1>
   <p id="tagline">Nothing to see here yet. For now, it&rsquo;s just the axolotl.</p>
+  <section class="intro" aria-label="About Ingot">
+    <hr>
+    <h2>Who is Ingot?</h2>
+    <p>Ingot is an <b>axolotl</b> <span class="say">(say it &ldquo;AX-oh-lot-ul&rdquo;)</span>, a salamander that never grows up. Most salamanders crawl out onto land as adults. Axolotls skip that part and spend their whole lives underwater, gills and all.</p>
+    <p>In the wild they live in just one place on Earth: the old canals of Lake Xochimilco, near Mexico City. There they are critically endangered. Ingot was raised in an aquarium, so she&rsquo;s never had to worry about any of that.</p>
+    <h2>What you&rsquo;re looking at</h2>
+    <ul>
+      <li><b>The feathery things on her head are gills.</b> She breathes through them. When they&rsquo;re fluffed out, she&rsquo;s a happy axolotl.</li>
+      <li><b>She holds still a lot.</b> That&rsquo;s normal. Axolotls wait for food to swim by, then strike fast. She gets busier at night.</li>
+      <li><b>The smile is permanent.</b> Nobody knows what she&rsquo;s smiling about.</li>
+      <li><b>She can regrow lost parts:</b> legs, gills, even bits of her heart and brain. Scientists study axolotls to learn how.</li>
+      <li><b>The water is cold on purpose.</b> Axolotls like it around 60&ndash;64&deg;F.</li>
+      <li><b>There&rsquo;s no sound.</b> It&rsquo;s a fish tank. Trust us.</li>
+    </ul>
+    <hr>
+    <p class="sign">Thanks for stopping by. Keep watching the tank.</p>
+  </section>
   <div class="counter" id="counter" aria-live="polite"><span class="digits" id="digits"></span><small>visitors since Dec 2026</small></div>
 </main>
 
