@@ -4,175 +4,161 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mrwentz.com</title>
-<meta name="description" content="Nothing here yet. Just an axolotl.">
-<meta name="theme-color" content="#04202f">
+<meta name="description" content="Late-night axolotl, around the clock.">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ffb3cb'/%3E%3Ccircle cx='10.5' cy='14' r='2' fill='%231b1020'/%3E%3Ccircle cx='21.5' cy='14' r='2' fill='%231b1020'/%3E%3Cpath d='M11 19q5 4 10 0' fill='none' stroke='%23c2416f' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
-  *, *::before, *::after { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
-  body {
-    min-height: 100svh;
-    display: grid;
-    place-items: center;
-    overflow-x: hidden;
-    color: #e8f6f4;
-    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    background:
-      radial-gradient(120% 80% at 50% -10%, #1c6f7c 0%, rgba(28,111,124,0) 60%),
-      linear-gradient(180deg, #0a3a4c 0%, #04202f 55%, #02131d 100%);
-    background-color: #02131d;
-    background-attachment: fixed;
-  }
+*,*::before,*::after{box-sizing:border-box}
+:root{color-scheme:dark}
+body{margin:0;overflow-x:hidden;color:#f2efdc;font:17px/1.5 "Times New Roman",Times,serif;
+  background:#02131d linear-gradient(180deg,#000 0,#00031c 420px,#06304a 1000px,#04202f 65%,#02131d 100%)}
+a{color:#6ff}a:visited{color:#d9a6ff}
+a:focus-visible,button:focus-visible{outline:3px solid #ff6;outline-offset:3px}
+h2{margin:0;padding:3px 10px;font:bold 19px/1.3 "Times New Roman",Times,serif;color:#ff6;background:#000080;border:3px outset #5a68d8}
+.page{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:0 12px}
 
-  /* light shafts from the surface */
-  .rays {
-    position: fixed; inset: -20% -10% 30% -10%;
-    background: repeating-linear-gradient(100deg,
-      rgba(190,240,235,0) 0 7%, rgba(190,240,235,.07) 9% 11%, rgba(190,240,235,0) 13% 20%);
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
-            mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
-    animation: drift 16s ease-in-out infinite alternate;
-    pointer-events: none;
-  }
-  @keyframes drift { from { transform: translateX(-3%) skewX(-2deg); } to { transform: translateX(3%) skewX(2deg); } }
+/* night sky */
+.sky{position:absolute;inset:0 0 auto;height:640px;overflow:hidden;pointer-events:none;
+  -webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.sky::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 80px,#cdf,transparent),
+  radial-gradient(1px 1px at 150px 20px,#fff,transparent),radial-gradient(2px 2px at 200px 120px,#ffd,transparent),
+  radial-gradient(1px 1px at 60px 150px,#fff,transparent),radial-gradient(1.5px 1.5px at 130px 180px,#bdf,transparent);
+  background-size:230px 210px}
+.ufo{position:absolute;top:34px;left:0;width:84px;animation:fly 38s linear infinite}
+@keyframes fly{0%{transform:translate(-120px,30px) rotate(-6deg)}20%{transform:translate(24vw,0) rotate(4deg)}
+  35%{transform:translate(50vw,50px) rotate(-5deg)}50%,100%{transform:translate(110vw,-10px) rotate(6deg)}}
 
-  main {
-    position: relative; z-index: 2;
-    width: min(92vw, 640px);
-    padding: 2rem 1rem 4rem;
-    text-align: center;
-  }
+/* top of page */
+header{text-align:center;padding-top:18px}
+h1{margin:0;font:900 clamp(40px,11.5vw,84px)/1 "Times New Roman",Times,serif;letter-spacing:-.02em;color:#ffe27a;
+  text-shadow:1px 1px 0 #c98a12,2px 2px 0 #a86c08,3px 3px 0 #7d4d04,4px 4px 0 #4e2f02,0 0 26px rgba(90,140,255,.75)}
+.ingot{position:relative;display:block;margin:14px auto 0;padding:0;border:0;background:none;cursor:pointer;width:min(68vw,290px)}
+.axolotl{display:block;width:100%;height:auto;overflow:visible;animation:bob 6s ease-in-out infinite}
+.say{position:absolute;left:50%;top:-6px;transform:translate(-50%,-30%);width:max-content;max-width:230px;padding:5px 12px;
+  background:#fff;color:#000;border:2px solid #000;border-radius:16px;font:bold 17px/1.25 "Comic Sans MS","Comic Neue",cursive;visibility:hidden}
+.say.on{visibility:visible}
+.hint{margin:2px 0 12px;font-size:15px;color:#ffb3cb}
+.gill{transform-box:fill-box;animation:sway 3.2s ease-in-out infinite alternate}
+.gill.l{transform-origin:100% 50%}.gill.r{transform-origin:0 50%;animation-direction:alternate-reverse}
+.tail{transform-box:fill-box;transform-origin:0 40%;animation:wag 4s ease-in-out infinite alternate}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite}
+@keyframes bob{0%,100%{transform:translateY(-5px) rotate(-1.5deg)}50%{transform:translateY(7px) rotate(1.5deg)}}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes wag{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96.5%{transform:scaleY(.1)}}
 
-  /* live tank cam: stays hidden until CAM_ON is true */
-  .cam { display: none; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden;
-         background: #02131d; box-shadow: 0 18px 50px rgba(0,0,0,.45), 0 0 0 1px rgba(200,245,240,.12); }
-  .cam iframe { display: block; width: 100%; height: 100%; border: 0; }
-  main.live .cam { display: block; }
-  main.live .axolotl { width: min(42vw, 170px); margin-bottom: .6rem; }
-  main.live .cam { margin: 0 auto; width: min(100%, calc((100svh - 28rem) * 16 / 9)); min-width: min(100%, 280px); }
-  main.live h1 { margin-top: .8rem; }
+/* scrolling message */
+.ticker{overflow:hidden;white-space:nowrap;background:#000;color:#ff6;border:3px inset #999;font:bold 16px/1.9 "Courier New",Courier,monospace}
+.ticker>span{display:inline-block;padding-left:100%;animation:tick 26s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
 
-  .axolotl { width: min(78vw, 400px); height: auto; overflow: visible; animation: bob 6s ease-in-out infinite; }
-  @keyframes bob { 0%,100% { transform: translateY(-8px) rotate(-1.5deg); } 50% { transform: translateY(10px) rotate(1.5deg); } }
+/* layout: link column on the left, stacked on phones */
+.cols{display:grid;grid-template-columns:190px minmax(0,1fr);grid-template-rows:auto 1fr;gap:14px;margin-top:14px;align-items:start}
+.side{grid-row:1/3}
+.links{background:#c0c0c0;color:#000;border:4px outset #e6e6e6;padding:5px}
+.links b{display:block;text-align:center;background:#000080;color:#fff;font-size:17px;padding:2px}
+.links ul{margin:0;padding:6px 4px 4px 22px}
+.links li{padding:5px 0}
+.links a{color:#00e}.links a:visited{color:#551a8b}
 
-  .gill { transform-box: fill-box; animation: sway 3.2s ease-in-out infinite alternate; }
-  .gill.l { transform-origin: 100% 50%; }
-  .gill.r { transform-origin: 0% 50%; animation-direction: alternate-reverse; }
-  .gill:nth-of-type(2) { animation-delay: -.8s; }
-  .gill:nth-of-type(3) { animation-delay: -1.6s; }
-  @keyframes sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+/* tank */
+.set{background:#c0c0c0;border:4px outset #e6e6e6;padding:7px;color:#000}
+.cam{aspect-ratio:16/9;background:#000;border:3px inset #999;overflow:hidden}
+.cam iframe,.cam svg{display:block;width:100%;height:100%;border:0}
+.bar{display:flex;gap:10px;align-items:center;padding-top:7px}
+.bar p{margin:0;line-height:1.25}
+.lamp{flex:none;padding:3px 10px;font:bold 16px/1.3 Arial,Helvetica,sans-serif;border:3px inset #aaa;background:#3d2c00;color:#ffc935}
+[data-cam=live] .lamp{background:#c00000;color:#fff}
+[data-cam=live] .if-replay,[data-cam=replay] .if-live{display:none}
 
-  .tail { transform-box: fill-box; transform-origin: 0% 40%; animation: wag 4s ease-in-out infinite alternate; }
-  @keyframes wag { from { transform: rotate(-6deg); } to { transform: rotate(8deg); } }
+.box{margin-bottom:18px}
+.box p{margin:10px 0}.box ul{margin:10px 0;padding-left:24px}.box li{margin:7px 0}.box li::marker{color:#ff6}
+.box b{color:#fff}.box i{color:#a9dcdc}
+.soon h2{color:#000;border-color:#ffd000;background:repeating-linear-gradient(-45deg,#ffd000 0 16px,#000 16px 32px)}
+.soon h2 span{background:#ffd000;padding:0 10px}
 
-  .eyes { transform-box: fill-box; transform-origin: center; animation: blink 5.5s infinite; }
-  @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(.1); } }
+footer{position:relative;text-align:center;padding:4px 0 150px}
+.rule{height:5px;margin:0 0 16px;background:linear-gradient(90deg,#f33,#f90,#ff3,#3d3,#39f,#b5f)}
+.counter{display:none;margin:14px 0}.counter.on{display:block}
+.digits{display:inline-flex;gap:2px;padding:4px;background:#000;border:3px inset #999}
+.digits b{width:1.15em;font:bold 24px/1.3 "Courier New",Courier,monospace;color:#fff;background:linear-gradient(#333 0,#111 48%,#000 52%,#262626)}
+.counter small{display:block;margin-top:4px;font-size:15px;color:#a9dcdc}
 
-  h1 {
-    margin: 1.2rem 0 .4rem;
-    font-size: clamp(2.2rem, 9vw, 4rem);
-    font-weight: 600;
-    letter-spacing: -.02em;
-    line-height: 1.05;
-    text-wrap: balance;
-  }
-  h1 span { color: #ff9fbe; }
-  p {
-    margin: 0 auto;
-    max-width: 30ch;
-    font-size: clamp(1rem, 3.6vw, 1.2rem);
-    line-height: 1.5;
-    color: #a9cfd0;
-    text-wrap: pretty;
-  }
+.bubbles{position:fixed;inset:0;z-index:1;pointer-events:none}
+.bubbles i,.pop{position:absolute;border-radius:50%;border:1.5px solid rgba(200,245,240,.5);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.4),transparent 55%)}
+.bubbles i{bottom:-40px;width:var(--s);height:var(--s);left:var(--x);animation:rise var(--d) linear var(--w) infinite}
+.pop{left:50%;top:45%;animation:pop 1.6s ease-out forwards;pointer-events:none}
+@keyframes rise{0%{transform:none;opacity:0}10%{opacity:.8}70%{opacity:.5}100%{transform:translate(-10px,-105vh);opacity:0}}
+@keyframes pop{to{transform:translate(var(--a),-190px);opacity:0}}
+.seabed{position:absolute;left:0;bottom:0;width:100%;height:150px;pointer-events:none}
+.weed{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite alternate}
 
-  /* bubbles */
-  .bubbles { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
-  .bubbles i {
-    position: absolute; bottom: -40px;
-    width: var(--s); height: var(--s); left: var(--x);
-    border-radius: 50%;
-    border: 1.5px solid rgba(200,245,240,.45);
-    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), rgba(255,255,255,0) 55%);
-    animation: rise var(--d) linear infinite;
-    animation-delay: var(--w);
-  }
-  @keyframes rise {
-    0%   { transform: translate(0, 0); opacity: 0; }
-    10%  { opacity: .9; }
-    50%  { transform: translate(14px, -55vh); }
-    100% { transform: translate(-10px, -112vh); opacity: 0; }
-  }
+/* the weird stuff */
+.odd{margin-top:14px;padding:8px;font-size:16px;line-height:1.35}
+.odd h3{margin:0 0 6px;font:bold 18px/1.2 "Comic Sans MS","Comic Neue",cursive}
+.odd p{margin:6px 0}.odd ul{margin:0;padding-left:18px}.odd li{margin:5px 0}
+.lines{background:#2b0038;border:4px ridge #c54bff;color:#ffd9ff}.lines h3{color:#7dff7d}
+.poll{background:#ffef7a;border:4px outset #ffe23a;color:#000}
+.poll button,.danger button{font:bold 16px/1.2 Arial,Helvetica,sans-serif;cursor:pointer;min-height:44px;width:100%;margin-top:6px;border:4px outset #ddd;background:#c0c0c0;color:#000}
+.poll button:active,.danger button:active{border-style:inset}
+.danger{text-align:center;background:repeating-linear-gradient(45deg,#ffd000 0 14px,#000 14px 28px);padding:14px}
+.danger button{margin:0;min-height:64px;background:#d40000;border-color:#ff7b7b;color:#fff;font-size:20px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0}
+.badges span{display:grid;place-items:center;width:112px;height:40px;border:3px outset #ccc;font:bold 13px/1.1 Arial,Helvetica,sans-serif;text-align:center}
+.new{display:inline-block;margin-left:6px;padding:0 5px;background:#f00;color:#ff6;font:bold 14px/1.4 Arial,Helvetica,sans-serif;transform:rotate(-8deg);animation:blink2 1.6s steps(1) infinite}
+@keyframes blink2{0%,65%{visibility:visible}66%,100%{visibility:hidden}}
+.weird .box:nth-of-type(2) h2{background:#6a006a;border-color:#e070e0;color:#7dffff}
+.file{padding:10px 14px;background:#031a06;border:4px double #4dff4d;color:#9dff9d;font:16px/1.45 "Courier New",Courier,monospace}
+.file h2{margin:-4px 0 0;padding:0;border:0;background:none;color:#4dff4d;font:bold 22px/1.2 "Courier New",Courier,monospace}
+.file b{color:#eaffea}.file .stamp{display:inline-block;margin:4px 0;padding:2px 10px;border:4px solid #ff5252;color:#ff5252;font:bold 22px/1.2 Arial,Helvetica,sans-serif;transform:rotate(-5deg)}
+.saucer{position:absolute;left:50%;top:-95px;width:150px;margin-left:-75px;visibility:hidden}
+.beam{position:absolute;left:50%;top:-48px;width:250px;height:290px;margin-left:-125px;visibility:hidden;background:linear-gradient(rgba(190,255,120,.75),rgba(190,255,120,.12));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
+.taken .saucer{visibility:visible;animation:come 7s ease-in-out both}
+.taken .beam{animation:beam 7s linear both}
+.taken .axolotl{animation:taken 7s ease-in-out both}
+@keyframes come{0%{transform:translate(-100vw,-60px)}18%,80%{transform:none}100%{transform:translate(100vw,-120px)}}
+@keyframes beam{0%,20%{visibility:hidden}21%,76%{visibility:visible}77%,100%{visibility:hidden}}
+@keyframes taken{0%,24%{transform:none}42%,56%{transform:translateY(-190px) rotate(380deg) scale(.04)}74%,100%{transform:none}}
 
-  /* seabed */
-  .seabed { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; height: 22vh; z-index: 1; pointer-events: none; }
-  .weed { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 5s ease-in-out infinite alternate; }
-  .weed:nth-child(even) { animation-direction: alternate-reverse; animation-duration: 6.5s; }
+/* calm until somebody presses the button */
+body:not(.weird) .w{display:none}
+.calm-off{display:none}.weird .calm-off{display:inline}.weird .calm-on{display:none}
+.weird{background:#0a0014 linear-gradient(180deg,#12001f 0,#1d0038 420px,#083b33 1100px,#1b0633 65%,#07000f 100%)}
+.weird h1{color:#8dff6a;text-shadow:1px 1px 0 #2f9e1c,2px 2px 0 #23780f,3px 3px 0 #185a08,4px 4px 0 #0d3a02,0 0 30px #b05cff;animation:wob 5s ease-in-out infinite alternate}
+@keyframes wob{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.weird .ticker{color:#8dff6a}
+.weird .main h2{transform:rotate(-1deg)}.weird .main .box:nth-of-type(even) h2{transform:rotate(1.2deg)}
+.weird .rule{height:10px}
+.weird .w{animation:appear .6s ease-out}
+@keyframes appear{from{transform:scale(.6) rotate(-8deg);opacity:0}}
 
-  /* old-school hit counter: hidden until GOATCOUNTER_CODE is set */
-  .counter { display: none; margin-top: 1.4rem; font-family: "Courier New", Courier, monospace; }
-  .counter.on { display: block; }
-  .counter .digits { display: inline-flex; gap: 2px; padding: 4px; border-radius: 5px;
-                     background: #0b0b0b; border: 2px solid #5a5a5a; box-shadow: inset 0 0 0 1px #000, 0 2px 8px rgba(0,0,0,.5); }
-  .counter .digits b { display: block; width: 1.15em; padding: .12em 0; font-size: 1.25rem; font-weight: 700; line-height: 1.15;
-                       color: #f4f1e6; text-align: center; border-radius: 2px;
-                       background: linear-gradient(180deg, #2c2c2c 0%, #111 48%, #000 52%, #232323 100%); }
-  .counter small { display: block; margin-top: .35rem; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: #7fa9ab; }
-
-
-  /* old-school intro, Art Bell era */
-  .intro { max-width: 34rem; margin: 1.8rem auto 0; padding: 0 .4rem; text-align: left;
-           font-family: "Times New Roman", Times, serif; color: #e9e4cc; }
-  .intro hr { border: 0; height: 2px; margin: 1.1rem 0; background: linear-gradient(90deg, transparent, #c9a43a, transparent); }
-  .intro h2 { margin: 1rem 0 .5rem; text-align: center; font: bold 1.05rem "Times New Roman", Times, serif;
-              letter-spacing: .18em; text-transform: uppercase; color: #ffd84a; }
-  .intro p { max-width: none; margin: 0 0 .7rem; font-size: 1.02rem; line-height: 1.5; color: #e9e4cc; }
-  .intro ul { margin: 0 0 .7rem; padding-left: 1.3rem; line-height: 1.5; }
-  .intro li { margin-bottom: .35rem; }
-  .intro li::marker { color: #ffd84a; }
-  .intro b { color: #fff; }
-  .intro .say { color: #a9cfd0; font-style: italic; }
-  .intro .sign { text-align: center; font-size: .9rem; color: #a9cfd0; }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; }
-    .bubbles { display: none; }
-  }
-
-  /* old-school left link bar */
-  .sidebar { position: fixed; top: 12px; left: 12px; z-index: 3; width: 170px;
-    background: #c0c0c0; color: #000; font: 14px/1.35 "Times New Roman", Times, serif;
-    border: 3px outset #e0e0e0; padding: 6px 8px 8px; text-align: left; }
-  .sidebar b { display: block; font-size: 13px; text-align: center; background: #000080; color: #fff;
-    padding: 2px 0; margin-bottom: 6px; letter-spacing: .06em; }
-  .sidebar ul { margin: 0; padding-left: 16px; }
-  .sidebar li { margin: 4px 0; }
-  .sidebar a { color: #0000ee; text-decoration: underline; }
-  .sidebar a:visited { color: #551a8b; }
-  @media (max-width: 700px) { .sidebar { position: absolute; width: 150px; font-size: 13px; } }
+@media(max-width:700px){
+  .cols{display:flex;flex-direction:column;align-items:stretch}
+  .side{display:contents}.links{order:2}.main{order:3}.side .odd{order:4;margin-top:0}.side .danger{order:2}
+  .links li{padding:9px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important}
+  .bubbles,.pop{display:none}.ufo{left:8%}
+  .ticker{white-space:normal;text-align:center}.ticker>span{padding:0 8px}
+}
 </style>
 </head>
-<body>
-<nav class="sidebar" aria-label="Links"><b>LINKS</b><ul>
-  <li><a href="/cip/">CIP Level 1 Practice Questions</a></li>
-  <li><a href="https://docs.google.com/document/d/16g5_YuUx1gWwZyX8Ih69-fvDzbZ7pcnjz7RDtVK9fpM/edit?usp=sharing">CIP Level 1 Class Summary</a></li>
-  <li><a href="/cip/practical/">CIP 1 Practical Checklist</a></li>
-</ul></nav>
-<div class="rays" aria-hidden="true"></div>
-
+<body data-cam="replay">
+<div class="sky" aria-hidden="true">
+  <svg class="ufo" viewBox="0 0 120 60"><path d="M36 28a24 22 0 0 1 48 0Z" fill="#9fe8ff"/><circle cx="60" cy="20" r="8" fill="#ffb3cb"/><circle cx="57" cy="19" r="1.5"/><circle cx="63" cy="19" r="1.5"/><ellipse cx="60" cy="34" rx="56" ry="13" fill="#b9bfc9"/><ellipse cx="60" cy="30" rx="44" ry="7" fill="#e3e7ee"/><g fill="#ff6"><circle cx="20" cy="36" r="3.5"/><circle cx="47" cy="41" r="3.5"/><circle cx="74" cy="41" r="3.5"/><circle cx="100" cy="36" r="3.5"/></g></svg>
+</div>
 <div class="bubbles" aria-hidden="true">
-  <i style="--x:8%;  --s:10px; --d:13s; --w:-2s"></i>
-  <i style="--x:19%; --s:18px; --d:17s; --w:-9s"></i>
-  <i style="--x:33%; --s:8px;  --d:11s; --w:-5s"></i>
-  <i style="--x:47%; --s:14px; --d:15s; --w:-12s"></i>
-  <i style="--x:61%; --s:9px;  --d:12s; --w:-1s"></i>
-  <i style="--x:72%; --s:20px; --d:19s; --w:-7s"></i>
-  <i style="--x:84%; --s:11px; --d:14s; --w:-10s"></i>
-  <i style="--x:93%; --s:15px; --d:16s; --w:-4s"></i>
+  <i style="--x:8%;--s:10px;--d:13s;--w:-2s"></i><i style="--x:33%;--s:8px;--d:11s;--w:-5s"></i>
+  <i style="--x:61%;--s:9px;--d:12s;--w:-1s"></i><i style="--x:72%;--s:20px;--d:19s;--w:-7s"></i><i style="--x:93%;--s:15px;--d:16s;--w:-4s"></i>
 </div>
 
-<main>
-  <svg class="axolotl" viewBox="0 0 400 290" role="img" aria-label="A smiling pink axolotl floating in the water">
+<div class="page">
+  <header>
+    <h1>mrwentz.com</h1>
+    <button class="ingot" id="ingot" type="button" aria-label="Tap Ingot the axolotl">
+<svg class="axolotl" viewBox="0 0 400 300" role="img" aria-label="A smiling pink axolotl floating in the water">
     <!-- tail -->
     <g class="tail">
       <path d="M235 205 C 290 190, 340 215, 372 160 C 372 225, 315 262, 232 240 Z" fill="#ffc4d6"/>
@@ -236,53 +222,155 @@
       <circle cx="253" cy="121" r="3" fill="#fff"/>
     </g>
     <path d="M166 148 Q 200 172 234 148" fill="none" stroke="#c2416f" stroke-width="4" stroke-linecap="round"/>
+  <path d="M104 126C96 22 304 22 296 126" fill="none" stroke="#23263a" stroke-width="13"/><path d="M110 108C112 34 288 34 290 108" fill="none" stroke="#6d7390" stroke-width="3"/>
+    <rect x="90" y="98" width="30" height="58" rx="13" fill="#000080" stroke="#c0c0c0" stroke-width="4"/><rect x="280" y="98" width="30" height="58" rx="13" fill="#000080" stroke="#c0c0c0" stroke-width="4"/>
+    <path d="M84 298V236" stroke="#8b90a0" stroke-width="8"/><rect x="52" y="290" width="64" height="10" rx="4" fill="#8b90a0"/><rect x="62" y="186" width="44" height="60" rx="20" fill="#d5d9e2" stroke="#6d7390" stroke-width="4"/><path d="M64 204h40M64 216h40M64 228h40" stroke="#6d7390" stroke-width="4"/>
   </svg>
+      <span class="beam" aria-hidden="true"></span>
+      <svg class="saucer" viewBox="0 0 120 60" aria-hidden="true"><path d="M36 28a24 22 0 0 1 48 0Z" fill="#9fe8ff"/><path d="M50 28q0-18 10-18t10 18Z" fill="#7be07b"/><ellipse cx="56" cy="19" rx="2" ry="3"/><ellipse cx="64" cy="19" rx="2" ry="3"/><ellipse cx="60" cy="34" rx="56" ry="13" fill="#b9bfc9"/><ellipse cx="60" cy="30" rx="44" ry="7" fill="#e3e7ee"/><g fill="#f55"><circle cx="20" cy="36" r="3.5"/><circle cx="47" cy="41" r="3.5"/><circle cx="74" cy="41" r="3.5"/><circle cx="100" cy="36" r="3.5"/></g></svg>
+      <span class="say" id="say" role="status"></span>
+    </button>
+    <p class="hint">Go ahead, tap Ingot.</p>
+    <div class="ticker"><span><span class="calm-off">We interrupt this fish tank. Strange lights reported over the gravel. Stay calm. Do not feed the visitors. The snail has no comment. Ingot is fine. She says they had snacks.</span><span class="calm-on">Good evening, good morning, or good afternoon, wherever you are. You have reached the tank. Ingot is standing by. The smile is permanent. Keep watching the tank.</span></span></div>
+  </header>
 
-  <div class="cam" id="tank-cam"></div>
+  <main>
+    <div class="cols">
+      <div class="side"><nav class="links" aria-label="Links"><b>Links</b><ul>
+        <li><a href="/cip/">CIP Level 1 Practice Questions</a></li>
+        <li><a href="https://docs.google.com/document/d/16g5_YuUx1gWwZyX8Ih69-fvDzbZ7pcnjz7RDtVK9fpM/edit?usp=sharing">CIP Level 1 Class Summary</a></li>
+        <li><a href="/cip/practical/">CIP 1 Practical Checklist</a></li>
+      </ul></nav>
+      <div class="odd danger"><button type="button" id="nope">DO NOT PRESS</button></div>
+      <div class="odd lines w"><h3>The phone lines are open</h3><ul>
+        <li><b>Line 1:</b> A snail. He has been on hold since Tuesday.</li>
+        <li><b>Line 2:</b> Heavy breathing. (It is the filter.)</li>
+        <li><b>Line 3:</b> A man who says he is from the year 2099. He wants to know what a filter is.</li>
+        <li><b>Line 4:</b> Shrimp. Very nervous.</li></ul></div>
+      <div class="odd poll w"><h3>Tonight&rsquo;s poll</h3><p id="ask">What is Ingot smiling about?</p>
+        <div id="votes"><button type="button">Dinner</button><button type="button">She knows something</button><button type="button">That is just her face</button></div></div>
+      </div>
 
-  <h1>mrwentz<span>.com</span></h1>
-  <p id="tagline">Nothing to see here yet. For now, it&rsquo;s just the axolotl.</p>
-  <section class="intro" aria-label="About Ingot">
-    <hr>
-    <h2>Who is Ingot?</h2>
-    <p>Ingot is an <b>axolotl</b> <span class="say">(say it &ldquo;AX-oh-lot-ul&rdquo;)</span>, a salamander that never grows up. Most salamanders crawl out onto land as adults. Axolotls skip that part and spend their whole lives underwater, gills and all.</p>
-    <p>In the wild they live in just one place on Earth: the old canals of Lake Xochimilco, near Mexico City. There they are critically endangered. Ingot was raised in an aquarium, so she&rsquo;s never had to worry about any of that.</p>
-    <h2>What you&rsquo;re looking at</h2>
-    <p>This is a <b>live feed</b> from Ingot&rsquo;s tank, running around the clock. What you see is happening right now. <b>If the picture is dark, it&rsquo;s nighttime</b> and the tank light is off. Axolotls like it dim, and night is when she gets up to the most. Check back in the morning.</p>
-    <ul>
+      <div class="set">
+        <div class="cam" id="tank-cam"></div>
+        <div class="bar"><span class="lamp"><span class="if-live">On the air</span><span class="if-replay">Replay</span></span><p id="tagline">From the tank, recorded December 2026.</p></div>
+      </div>
+
+      <div class="main">
+        <section class="box"><h2>Who is Ingot?</h2>
+          <p>Ingot is an <b>axolotl</b> <i>(say it &ldquo;AX-oh-lot-ul&rdquo;)</i>, a salamander that never grows up. Most salamanders crawl out onto land as adults. Axolotls skip that part and spend their whole lives underwater, gills and all.</p>
+          <p>In the wild they live in just one place on Earth: the old canals of Lake Xochimilco, near Mexico City. There they are critically endangered. Ingot was raised in an aquarium, so she&rsquo;s never had to worry about any of that.</p>
+        </section>
+        <section class="box"><h2>What you&rsquo;re looking at</h2>
+          <p class="if-replay">This is a <b>recording</b> from Ingot&rsquo;s tank, made in December 2026 and playing on a loop. The live feed comes on when her new camera is hooked up.</p>
+          <p class="if-live">This is a <b>live feed</b> from Ingot&rsquo;s tank, running around the clock. What you see is happening right now. <b>If the picture is dark, it&rsquo;s nighttime</b> and the tank light is off. Axolotls like it dim, and night is when she gets up to the most. Check back in the morning.</p>
+          <ul>
       <li><b>The feathery things on her head are gills.</b> She breathes through them. When they&rsquo;re fluffed out, she&rsquo;s a happy axolotl.</li>
       <li><b>She holds still a lot.</b> That&rsquo;s normal. Axolotls wait for food to swim by, then strike fast. She gets busier at night.</li>
       <li><b>The smile is permanent.</b> Nobody knows what she&rsquo;s smiling about.</li>
       <li><b>She can regrow lost parts:</b> legs, gills, even bits of her heart and brain. Scientists study axolotls to learn how.</li>
       <li><b>The water is cold on purpose.</b> Axolotls like it around 60&ndash;64&deg;F.</li>
       <li><b>There&rsquo;s no sound.</b> It&rsquo;s a fish tank. Trust us.</li>
-    </ul>
-    <h2>Coming soon to this station</h2>
-    <ul>
+    
+          </ul>
+        </section>
+        <section class="box file w"><h2>Is Ingot an alien?</h2>
+          <p><span class="stamp">Top secret-ish</span></p>
+          <ul>
+            <li><b>Exhibit A:</b> Six strange things sticking out of her head. She says they are gills.</li>
+            <li><b>Exhibit B:</b> Lose a leg, grow a new one. Who does that?</li>
+            <li><b>Exhibit C:</b> Most active at night.</li>
+            <li><b>Exhibit D:</b> Stares at the glass for hours. Receiving instructions?</li>
+          </ul>
+          <p><b>Official finding:</b> She is a salamander. <b>Unofficial finding:</b> Keep watching the tank.</p>
+        </section>
+        <section class="box soon"><h2><span>Coming soon to this station</span><em class="new w">NEW!</em></h2>
+          <ul>
       <li><b>A real tank cam.</b> A little Raspberry Pi computer will take over camera duty, with a better view of the whole tank.</li>
       <li><b>Water temperature on screen</b>, live, so you can see how cool she&rsquo;s keeping it.</li>
       <li><b>Night vision.</b> A camera that can see in the dark, so nighttime won&rsquo;t just be a black screen anymore.</li>
       <li><b>More angles</b>, maybe one looking down from the lid.</li>
       <li><b>Daily highlight reel.</b> Every time she moves, it gets saved. Each night it all goes into one short video.</li>
       <li><b>Ingot&rsquo;s Diary.</b> A daily entry about what she got up to, posted right here.</li>
-    </ul>
-    <p class="sign">Stay tuned.</p>
-    <hr>
-    <p class="sign">Thanks for stopping by. Keep watching the tank.</p>
-  </section>
-  <div class="counter" id="counter" aria-live="polite"><span class="digits" id="digits"></span><small>visitors since Dec 2026</small></div>
-</main>
+    
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
 
-<svg class="seabed" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
-  <g fill="none" stroke-linecap="round" stroke-width="10">
-    <path class="weed" d="M90 200 C 70 150, 110 120, 88 60" stroke="#17786f"/>
-    <path class="weed" d="M130 200 C 150 160, 115 130, 138 95" stroke="#0f5c5c"/>
-    <path class="weed" d="M1040 200 C 1020 150, 1065 115, 1042 50" stroke="#17786f"/>
-    <path class="weed" d="M1090 200 C 1110 160, 1075 135, 1098 100" stroke="#0f5c5c"/>
-    <path class="weed" d="M1140 200 C 1125 165, 1155 145, 1140 115" stroke="#1d8a7c"/>
-  </g>
-  <path d="M0 200 V160 C 150 135, 300 175, 480 158 S 820 130, 1000 156 S 1150 150, 1200 140 V200 Z" fill="#021019"/>
-</svg>
+<footer>
+  <div class="page">
+    <div class="rule"></div>
+    <p>Thanks for stopping by. Keep watching the tank.</p>
+    <div class="badges w" aria-hidden="true"><span style="background:#000;color:#ff6">Best viewed<br>in the dark</span><span style="background:#ff9fbe;color:#000">100% real<br>gills</span><span style="background:#000080;color:#6ff">Works in<br>any tank</span><span style="background:#0a5c0a;color:#fff">Snail<br>tested</span></div>
+    <div class="counter" id="counter"><span class="digits" id="digits"></span><small>visitors since Dec 2026</small></div>
+  </div>
+  <svg class="seabed" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke-linecap="round" stroke-width="10"><path class="weed" d="M90 200C70 150 110 120 88 60" stroke="#17786f"/><path class="weed" d="M130 200C150 160 115 130 138 95" stroke="#0f5c5c"/><path class="weed" d="M1040 200C1020 150 1065 115 1042 50" stroke="#17786f"/><path class="weed" d="M1090 200C1110 160 1075 135 1098 100" stroke="#0f5c5c"/></g>
+    <path d="M0 200V160C150 135 300 175 480 158S820 130 1000 156 1150 150 1200 140V200Z" fill="#010b12"/>
+  </svg>
+</footer>
+<script>
+{
+  // Tap Ingot: she says something and blows bubbles.
+  const lines = ["Blub.", "Is it dinner yet?", "First-time caller, long-time floater.", "I saw a light in the sky. It was the tank light.", "Boop.", "I am not a fish. I get that a lot.", "Go ahead, caller."];
+  const pet = document.getElementById("ingot"), say = document.getElementById("say");
+  let n = 0, timer;
+  const speak = (text) => {
+    say.textContent = text;
+    say.classList.add("on");
+    clearTimeout(timer);
+    timer = setTimeout(() => say.classList.remove("on"), 3200);
+  };
+  pet.addEventListener("click", () => {
+    if (pet.classList.contains("taken")) return;
+    speak(lines[n++ % lines.length]);
+    for (let i = 0; i < 9; i++) {
+      const b = document.createElement("span"), s = 8 + Math.random() * 16;
+      b.className = "pop";
+      b.style.cssText = `width:${s}px;height:${s}px;--a:${Math.random() * 220 - 110}px;animation-delay:${i * 60}ms`;
+      pet.appendChild(b);
+      setTimeout(() => b.remove(), 2400);
+    }
+  });
+
+  // The button nobody should press.
+  const nope = document.getElementById("nope");
+  const after = ["They had snacks.", "They asked for directions.", "Nobody will believe me.", "Again?!"];
+  let trips = 0;
+  nope.addEventListener("click", () => {
+    if (pet.classList.contains("taken")) return;
+    if (document.body.classList.contains("weird")) {
+      document.body.classList.remove("weird");
+      nope.textContent = "DO NOT PRESS AGAIN";
+      document.querySelector("header").scrollIntoView();
+      speak("Nothing happened. You saw nothing.");
+      return;
+    }
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    say.classList.remove("on");
+    nope.textContent = "NOW YOU DID IT";
+    document.querySelector("header").scrollIntoView({ behavior: still ? "auto" : "smooth" });
+    pet.classList.add("taken");
+    // The page changes while she is aboard.
+    setTimeout(() => document.body.classList.add("weird"), still ? 0 : 3300);
+    setTimeout(() => {
+      pet.classList.remove("taken");
+      nope.textContent = "PUT IT BACK";
+      speak(after[trips++ % after.length]);
+    }, still ? 1500 : 7000);
+  });
+
+  // The poll. Nothing is saved or sent.
+  document.getElementById("votes").addEventListener("click", (e) => {
+    if (!e.target.closest("button")) return;
+    document.getElementById("ask").textContent = "Thank you for voting. The results are in: nobody knows.";
+    document.getElementById("votes").remove();
+  });
+}
+</script>
 <script>
   // Tank cam (YouTube). CAM_ON shows the video below the drawn axolotl; while it is false, nothing is loaded from YouTube.
   // CAM_SOURCE "live"   = whatever is live on the channel right now.
@@ -294,6 +382,7 @@
 
   if (CAM_ON) {
     var live = CAM_SOURCE === "live";
+    document.body.dataset.cam = CAM_SOURCE; // switches the page wording and the sign
     var frame = document.createElement("iframe");
     frame.src = live
       ? "https://www.youtube.com/embed/live_stream?channel=" + YT_CHANNEL_ID + "&autoplay=1&mute=1&playsinline=1"
@@ -355,5 +444,6 @@
       .catch(function () { /* counter unreachable (ad blocker or outage): leave it hidden */ });
   }
 </script>
+
 </body>
 </html>
